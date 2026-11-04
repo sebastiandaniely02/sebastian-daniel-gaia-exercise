@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My World</title>
+    <script>
+    // intro
+      console.log("Hello, World!");
+      let width1 = 5;
+      console.log(width1);
+      let width2 = 10;
+      console.log(width2);
+      let width, length, area;
+      width = 10;
+      length = 20;
+      area = width * length;
+      console.log(area);
+
+    let myNum= 10;
+    let myStr= "Hello World";
+    let flag= true;
+    
+    console.log(typeof myNum);
+    console.log(typeof myStr);
+    console.log(typeof flag);
+
+    // const value
+    const PI = 3.14;
+    let radius = 10;
+    let areaOfCircle = PI * radius**2;
+    console.log(areaOfCircle);
+
+    const person = {
+        name: "Sebastian",
+        age: 30
+    };
+
+    person.age =31;
+    person.city = "New York";
+    console.log(person);
+    // { name: "Sebastian", age: 31, city: "New York" }
+
+    let numArr = [3, 6, 7, 9, 10];
+    let fruitArr = ["Apple", "Orange", "Grape"];
+
+    console.log(numArr.length);
+    console.log(fruitArr.length);
+
+    console.log(numArr);
+    console.log(numArr[3]);
+
+    fruitArr[1] = "Durian";
+    console.log(fruitArr[1]);
+
+    // Create a javscript object
+    let student = {
+        firstName: "John",
+        lastName: "Lee",
+        age: 19
+    };
+
+    console.log(student.firstName);
+    // console.log(student.lastName);
+    console.log(student["lastName"]);
+
+    student.firstName = "Amira";
+    console.log(student.firstName);
+    student.age = 20;
+    console.log(student.age);
+
+    // let number1 = 3;
+    // let number2 = "3";
+    // console.log(number1 === number2); // false
+    // console.log(number1 == number2); // true
+
+    // let number1 = 0.3;
+    // let number2 = 0.1 + 0.2;
+    // console.log(number1 === number2); // true
+
+
+    let number1, number2;
+    number1 = Number(prompt("Enter a number: "));
+    number2 = Number(prompt("Enter a second number : "));
+
+    if (number1 > number2) {
+      console.log(`${number1} is bigger than ${number2}`);
+    } else if (number2 > number1) { 
+      console.log(`${number2} is bigger than ${number1}`);
+    } else {
+      console.log("Both numbers are equal");
+    }
+    
+    </script>
+  </head>
+  <body>
+    <h1>Welcome to My First World</h1>
+  </body>
+</html>

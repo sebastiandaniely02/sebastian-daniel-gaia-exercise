@@ -1,0 +1,6 @@
+name="John"
+age=25
+height=1.75
+is_student=true
+
+print(f"Name: {name}, Age: {age}, Height: {height}, Is Student: {is_student}")

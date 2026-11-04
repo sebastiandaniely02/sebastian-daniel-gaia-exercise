@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Translator</title>
+  <style>
+    body { font-family: sans-serif; background: #f5f5f5; display: flex; justify-content: center; padding: 40px; }
+    .card { background: white; padding: 30px; border-radius: 8px; width: 800px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { text-align: center; }
+    .row { display: flex; gap: 20px; margin-bottom: 20px; }
+    .col { flex: 1; display: flex; flex-direction: column; }
+    select, textarea { padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
+    textarea { height: 120px; resize: vertical; }
+    button { display: block; margin: 0 auto; padding: 10px 60px; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:disabled { background: #999; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Text Translator</h2>
+    <div class="row">
+      <div class="col">
+        <label>Input Language</label>
+        <select id="inputLang">
+          <option>English</option><option>Malay</option><option>German</option><option>Japanese</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Output Language</label>
+        <select id="outputLang">
+          <option>German</option><option>English</option><option>Malay</option><option>Japanese</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label>Enter text to translate</label>
+        <textarea id="textInput"></textarea>
+      </div>
+      <div class="col">
+        <label>Translation</label>
+        <textarea id="translation" readonly></textarea>
+      </div>
+    </div>
+    <button id="btn" onclick="translateText()">TRANSLATE</button>
+  </div>
+
+  <script>
+    async function translateText() {
+      const btn = document.getElementById("btn");
+      btn.disabled = true;
+      btn.textContent = "TRANSLATING...";
+      try {
+        const res = await fetch("http://127.0.0.1:8000/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            input_language: document.getElementById("inputLang").value,
+            output_language: document.getElementById("outputLang").value,
+            text_input: document.getElementById("textInput").value,
+          }),
+        });
+        const data = await res.json();
+        document.getElementById("translation").value = data.translated_text;
+      } catch (err) {
+        document.getElementById("translation").value = "Error: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "TRANSLATE";
+      }
+    }
+  </script>
+</body>
+</html>
